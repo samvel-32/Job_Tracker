@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>My Job Applications</h1>
+
+    <a href="/add">Add New Job</a>
+
+    <!-- 🔍 Search -->
+    <form method="GET">
+        <input type="text" name="search" placeholder="Search jobs...">
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- 📊 Dashboard -->
+    <div>
+        <h2>Dashboard</h2>
+        <p>Total: {{ total }}</p>
+        <p>Applied: {{ applied }}</p>
+        <p>Interview: {{ interview }}</p>
+        <p>Rejected: {{ rejected }}</p>
+    </div>
+
+    <!-- 📋 Job Table -->
+    <table>
+        <tr>
+            <th>Company</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for job in jobs %}
+        <tr>
+            <td>{{ job[1] }}</td>
+            <td>{{ job[2] }}</td>
+            <td class="{{ job[3]|lower }}">{{ job[3] }}</td>
+            <td>{{ job[4] }}</td>
+            <td>
+                <a href="/edit/{{ job[0] }}">Edit</a> |
+                <a href="/delete/{{ job[0] }}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

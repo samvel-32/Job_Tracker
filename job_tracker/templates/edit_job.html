@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Job</title>
+</head>
+<body>
+    <h1>Edit Job</h1>
+
+    <form method="POST">
+        Company: <input type="text" name="company" value="{{ job[1] }}"><br>
+        Role: <input type="text" name="role" value="{{ job[2] }}"><br>
+
+        Status:
+        <select name="status">
+            <option {% if job[3]=='Applied' %}selected{% endif %}>Applied</option>
+            <option {% if job[3]=='Interview' %}selected{% endif %}>Interview</option>
+            <option {% if job[3]=='Rejected' %}selected{% endif %}>Rejected</option>
+            <option {% if job[3]=='Offer' %}selected{% endif %}>Offer</option>
+        </select><br>
+
+        <button type="submit">Update</button>
+    </form>
+</body>
+</html>
